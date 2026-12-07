@@ -1,0 +1,67 @@
+{
+  "provider": "nvidia",
+  "fast_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "strong_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "cases": 3,
+  "triage_accuracy": 0.0,
+  "file_localization_rate": 0.0,
+  "avg_cost_usd": 0.011073,
+  "avg_latency_ms": 35594.0,
+  "details": [
+    {
+      "case_id": "real-pallets-click-46977496399",
+      "repo": "pallets/click",
+      "expected_category": "lint_type_error",
+      "predicted_category": "unknown",
+      "ground_truth_files": [
+        "src/click/core.py"
+      ],
+      "predicted_files": [
+        "tests/test_normalization.py"
+      ],
+      "file_localization_hit": false,
+      "lines_changed": 2,
+      "explanation": "The two failing tests invoke a Click group with invalid args (`--RIPPE`, `PEEEL`) expecting exit code 2 and a suggestion message. Without `standalone_mode=False`, Click's default behavior calls `sys.exit(2)` inside `BaseCommand.main`, which raises `SystemExit` inside the CliRunner. The runner catches `SystemExit` and sets `exit_code`, but the suggestion output may not be flushed/captured correctly in this environment, causing the assertion `expect in result.output` to fail. Setting `standalone_mode=False` lets Click raise `click.exceptions.ClickException`/`UsageError` instead of calling `sys.exit`, so the CliRunner captures the formatted error message into `result.output` while still setting `exit_code == 2`. This is a minimal, test-side fix that makes the assertion robust without changing library behavior.",
+      "proposed_diff": "--- a/tests/test_normalization.py\n+++ b/tests/test_normalization.py\n@@ -84,6 +84,6 @@\n     def peel():\n         pass\n \n-    result = runner.invoke(cli, args)\n+    result = runner.invoke(cli, args, standalone_mode=False)\n     assert result.exit_code == 2\n     assert expect in result.output\n",
+      "ground_truth_diff_preview": "diff --git a/src/click/core.py b/src/click/core.py\nindex 93ee48a6d..42d92f3a9 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1633,7 +1633,10 @@ def flag_value(opt: Option, name: str) -> t.Any:\n                         # long prefix, no matching long opt\n                         if not ctx.ignore_unknown_options:\n                             raise NoSuchOption(\n-                                original_name,\n+                                name,\n+                                message=_(\"No such option {name!r}.\").format(\n+                                    name=original_name\n+                                ),\n                                 possibilities=tables.long_opts,\n                                 ctx=ctx,\n                             )\n@@ -2501,7 +2504,12 @@ def re",
+      "cost_usd": 0.017946,
+      "latency_ms": 47404.52
+    },
+    {
+      "case_id": "real-pallets-flask-37633292268",
+      "repo": "pallets/flask",
+      "expected_category": "logic_bug",
+      "predicted_category": "unknown",
+      "ground_truth_files": [
+        "src/flask/sansio/app.py"
+      ],
+      "predicted_files": [],
+      "file_localization_hit": false,
+      "lines_changed": 0,
+      "explanation": "No fix is needed. All listed tests passed successfully across test_basic.py, test_cli.py, and test_helpers.py on GitHub Actions hosted runners. There are no errors, failures, or root causes to address, and no repo files were provided to modify.",
+      "proposed_diff": "",
+      "ground_truth_diff_preview": "diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py\nindex 74c5b3232f..4d9d4127a6 100644\n--- a/src/flask/sansio/app.py\n+++ b/src/flask/sansio/app.py\n@@ -1,5 +1,6 @@\n from __future__ import annotations\n \n+import collections.abc as cabc\n import logging\n import os\n import sys\n@@ -273,7 +274,7 @@ class App(Scaffold):\n     #: .. versionadded:: 1.0\n     test_cli_runner_class: type[FlaskCliRunner] | None = None\n \n-    default_config: dict[str, t.Any]\n+    default_config: cabc.Mapping[str, t.Any]\n     response_class: type[Response]\n \n     def __init__(",
+      "cost_usd": 0.002319,
+      "latency_ms": 7022.55
+    },
+    {
+      "case_id": "real-pytest-dev-pluggy-43920751264",
+      "repo": "pytest-dev/pluggy",
+      "expected_category": "logic_bug",
+      "predicted_category": "unknown",
+      "ground_truth_files": [
+        "changelog/762.bugfix.rst",
+        "src/pluggy/_manager.py",
+        "testing/test_pluginmanager.py"
+      ],
+      "predicted_files": [],
+      "file_localization_hit": false,
+      "lines_changed": 0,
+      "explanation": "",
+      "proposed_diff": "",
+      "ground_truth_diff_preview": "diff --git a/changelog/762.bugfix.rst b/changelog/762.bugfix.rst\nnew file mode 100644\nindex 00000000..e65ce745\n--- /dev/null\n+++ b/changelog/762.bugfix.rst\n@@ -0,0 +1,2 @@\n+:meth:`PluginManager.unregister() <pluggy.PluginManager.unregister>` now raises :exc:`TypeError` when neither ``plugin`` nor ``name`` is given, and :exc:`ValueError` when the given plugin object is not registered.\n+These checks used ``assert`` and were skipped under ``python -O``.\ndiff --git a/src/pluggy/_manager.py b/src/pluggy/_manager.py\nindex f9cb47dc..15214676 100644\n--- a/src/pluggy/_manager.py\n+++ b/src/pluggy/_manager.py\n@@ -285,11 +285,18 @@ def unregister(\n         name. If both are specified, they must agree.\n \n         Returns the unregistered plugin, or ``None`` if not found.\n+\n+        :raises TypeError:\n+",
+      "cost_usd": 0.012953,
+      "latency_ms": 52354.93
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""CI Doctor applications package."""

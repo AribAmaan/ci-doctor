@@ -1,0 +1,306 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  CI Doctor Production AWS Stack — Edge Webhook Lambda, ECS Fargate Cluster + Service + ALB,
+  Bedrock Cross-Region IAM Role, CodeBuild Isolated Sandbox Project, and Monthly Spend Budget Alarm.
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Target VPC for ECS Fargate service and Application Load Balancer
+  PublicSubnets:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: At least two public subnets for ALB & Fargate tasks
+  ContainerImageUri:
+    Type: String
+    Description: ECR image URI for ci-doctor-api (e.g. 123456789012.dkr.ecr.us-east-1.amazonaws.com/ci-doctor-api:latest)
+  SandboxImageUri:
+    Type: String
+    Default: python:3.12-slim
+    Description: ECR image URI built from infra/Dockerfile.sandbox for CodeBuild test isolation
+  AlertEmail:
+    Type: String
+    Description: Email address for AWS monthly spend budget alarm
+  MonthlyBudgetLimitUsd:
+    Type: Number
+    Default: 15
+  CorsOrigins:
+    Type: String
+    Default: https://ci-doctor.example.com
+
+Resources:
+  # -------------------------------------------------------------------------
+  # Observability
+  # -------------------------------------------------------------------------
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/ci-doctor-api
+      RetentionInDays: 14
+
+  # -------------------------------------------------------------------------
+  # Networking & Load Balancing
+  # -------------------------------------------------------------------------
+  AlbSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP/HTTPS traffic to CI Doctor ALB
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+
+  TaskSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow traffic from ALB to CI Doctor Fargate task on port 8000
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          SourceSecurityGroupId: !Ref AlbSecurityGroup
+
+  ApiLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: ci-doctor-alb
+      Scheme: internet-facing
+      Subnets: !Ref PublicSubnets
+      SecurityGroups:
+        - !Ref AlbSecurityGroup
+
+  ApiTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: ci-doctor-api-tg
+      VpcId: !Ref VpcId
+      Protocol: HTTP
+      Port: 8000
+      TargetType: ip
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 30
+
+  ApiHttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref ApiLoadBalancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref ApiTargetGroup
+
+  # -------------------------------------------------------------------------
+  # IAM Roles (Execution, Bedrock + CodeBuild Task Role)
+  # -------------------------------------------------------------------------
+  EcsExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+
+  BedrockTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ciDoctorBedrockTaskRole
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: BedrockAndSandboxScoped
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                  - bedrock:Converse
+                Resource:
+                  - arn:aws:bedrock:*::foundation-model/anthropic.claude-*
+                  - arn:aws:bedrock:*:*:inference-profile/us.anthropic.claude-*
+              - Effect: Allow
+                Action:
+                  - codebuild:StartBuild
+                  - codebuild:BatchGetBuilds
+                Resource: !GetAtt SandboxCodeBuildProject.Arn
+
+  # -------------------------------------------------------------------------
+  # Isolated Patch Verification Sandbox (AWS CodeBuild — solves Fargate no-Docker)
+  # -------------------------------------------------------------------------
+  SandboxCodeBuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: codebuild.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: SandboxLogsOnly
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: "*"
+
+  SandboxCodeBuildProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: ci-doctor-patch-sandbox
+      Description: Ephemeral isolated container runner for verifying proposed CI Doctor patches
+      ServiceRole: !GetAtt SandboxCodeBuildRole.Arn
+      TimeoutInMinutes: 5
+      Artifacts:
+        Type: NO_ARTIFACTS
+      Source:
+        Type: NO_SOURCE
+        BuildSpec: |
+          version: 0.2
+          phases:
+            build:
+              commands:
+                - pytest -q
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: !Ref SandboxImageUri
+        PrivilegedMode: false
+
+  # -------------------------------------------------------------------------
+  # ECS Fargate Cluster, Task Definition & Service
+  # -------------------------------------------------------------------------
+  EcsCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: ci-doctor-cluster
+
+  ApiTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: ci-doctor-api
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: "512"
+      Memory: "1024"
+      ExecutionRoleArn: !GetAtt EcsExecutionRole.Arn
+      TaskRoleArn: !GetAtt BedrockTaskRole.Arn
+      ContainerDefinitions:
+        - Name: ci-doctor-api
+          Image: !Ref ContainerImageUri
+          Essential: true
+          PortMappings:
+            - ContainerPort: 8000
+              Protocol: tcp
+          Environment:
+            - Name: CI_DOCTOR_ENV
+              Value: production
+            - Name: CI_DOCTOR_LLM_PROVIDER
+              Value: bedrock
+            - Name: CI_DOCTOR_FAST_MODEL
+              Value: us.anthropic.claude-3-5-haiku-20241022-v1:0
+            - Name: CI_DOCTOR_STRONG_MODEL
+              Value: us.anthropic.claude-3-7-sonnet-20250219-v1:0
+            - Name: CI_DOCTOR_CORS_ORIGINS
+              Value: !Ref CorsOrigins
+            - Name: AWS_REGION
+              Value: !Ref AWS::Region
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref ApiLogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: ecs
+
+  ApiService:
+    Type: AWS::ECS::Service
+    DependsOn: ApiHttpListener
+    Properties:
+      ServiceName: ci-doctor-api-svc
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref ApiTaskDefinition
+      DesiredCount: 1
+      LaunchType: FARGATE
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets: !Ref PublicSubnets
+          SecurityGroups:
+            - !Ref TaskSecurityGroup
+      LoadBalancers:
+        - ContainerName: ci-doctor-api
+          ContainerPort: 8000
+          TargetGroupArn: !Ref ApiTargetGroup
+
+  # -------------------------------------------------------------------------
+  # Edge Webhook Lambda (HMAC Verification + Forward to ALB)
+  # -------------------------------------------------------------------------
+  WebhookReceiverFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ci-doctor-webhook-receiver
+      Runtime: python3.12
+      Handler: webhook_lambda.lambda_handler
+      CodeUri: ./
+      MemorySize: 256
+      Timeout: 20
+      Environment:
+        Variables:
+          CI_DOCTOR_ECS_ENDPOINT: !Sub "http://${ApiLoadBalancer.DNSName}"
+      Events:
+        GitHubWebhook:
+          Type: HttpApi
+          Properties:
+            Path: /webhooks/github
+            Method: post
+
+  # -------------------------------------------------------------------------
+  # Monthly Cost Guardrail Alarm
+  # -------------------------------------------------------------------------
+  MonthlySpendBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: ci-doctor-monthly-spend-guard
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetLimitUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+Outputs:
+  ApiEndpointUrl:
+    Description: Public ALB endpoint for CI Doctor FastAPI service
+    Value: !Sub "http://${ApiLoadBalancer.DNSName}"
+  SandboxProjectName:
+    Description: AWS CodeBuild isolated patch verification project
+    Value: !Ref SandboxCodeBuildProject

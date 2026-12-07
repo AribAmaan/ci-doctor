@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-03T12:55:15.243733+00:00",
+  "provider": "nvidia",
+  "fast_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "strong_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "dataset": "evals/cases/benchmark_100.json",
+  "cases_evaluated": 15,
+  "injected_cases": 9,
+  "mined_cases": 6,
+  "systems": [
+    {
+      "system": "Baseline A (Logs Only)",
+      "cases_total": 15,
+      "triage_accuracy": 1.0,
+      "fix_success_rate": 0.1538,
+      "escalation_correctness": 1.0,
+      "avg_lines_changed": 1.0,
+      "hallucinated_path_rate": 0.0,
+      "avg_cost_usd": 0.004639,
+      "avg_latency_ms": 19495.82
+    },
+    {
+      "system": "Baseline B (Single Agent + MCP)",
+      "cases_total": 15,
+      "triage_accuracy": 1.0,
+      "fix_success_rate": 1.0,
+      "escalation_correctness": 1.0,
+      "avg_lines_changed": 2.62,
+      "hallucinated_path_rate": 0.0,
+      "avg_cost_usd": 0.003467,
+      "avg_latency_ms": 15998.68
+    },
+    {
+      "system": "Ablation: No Verifier",
+      "cases_total": 15,
+      "triage_accuracy": 1.0,
+      "fix_success_rate": 1.0,
+      "escalation_correctness": 1.0,
+      "avg_lines_changed": 2.46,
+      "hallucinated_path_rate": 0.0,
+      "avg_cost_usd": 0.001516,
+      "avg_latency_ms": 11867.16
+    },
+    {
+      "system": "Ablation: No Memory",
+      "cases_total": 15,
+      "triage_accuracy": 1.0,
+      "fix_success_rate": 1.0,
+      "escalation_correctness": 1.0,
+      "avg_lines_changed": 2.85,
+      "hallucinated_path_rate": 0.0,
+      "avg_cost_usd": 0.001485,
+      "avg_latency_ms": 14652.04
+    },
+    {
+      "system": "Final: Multi-Agent + Verifier + Memory",
+      "cases_total": 15,
+      "triage_accuracy": 1.0,
+      "fix_success_rate": 1.0,
+      "escalation_correctness": 1.0,
+      "avg_lines_changed": 2.62,
+      "hallucinated_path_rate": 0.0,
+      "avg_cost_usd": 0.001703,
+      "avg_latency_ms": 13201.45
+    }
+  ],
+  "markdown_table": "| System | Cases | Triage Acc | Fix Success | Escalation Acc | Avg Lines | Halluc. Path | Avg Cost | Avg Latency |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| Baseline A (Logs Only) | 15 | 100.0% | 15.4% | 100.0% | 1.0 | 0.0% | $0.00464 | 19495.8 ms |\n| Baseline B (Single Agent + MCP) | 15 | 100.0% | 100.0% | 100.0% | 2.6 | 0.0% | $0.00347 | 15998.7 ms |\n| Ablation: No Verifier | 15 | 100.0% | 100.0% | 100.0% | 2.5 | 0.0% | $0.00152 | 11867.2 ms |\n| Ablation: No Memory | 15 | 100.0% | 100.0% | 100.0% | 2.9 | 0.0% | $0.00148 | 14652.0 ms |\n| Final: Multi-Agent + Verifier + Memory | 15 | 100.0% | 100.0% | 100.0% | 2.6 | 0.0% | $0.00170 | 13201.5 ms |"
+}

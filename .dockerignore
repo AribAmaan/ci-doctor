@@ -1,0 +1,11 @@
+# Keep host-built artifacts out of image builds (e.g. Windows node_modules overwriting `npm ci`)
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+.venv
+.git
+.env
+data
+evals/runs
+*.egg-info

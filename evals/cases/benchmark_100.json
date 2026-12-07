@@ -1,0 +1,1712 @@
+[
+  {
+    "case_id": "inj-logic-01-pricing_discount",
+    "source": "injected",
+    "repo": "ci-doctor-bench/pricing_discount",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_discount\nAssertionError: assert 120.0 == 80.0\nsrc/pricing.py:2",
+    "repo_files": {
+      "src/pricing.py": "def apply_discount(price: float, discount: float) -> float:\n    return price + (price * discount)\n",
+      "tests/test_mod.py": "from src.pricing import apply_discount\n\ndef test_discount():\n    assert apply_discount(100.0, 0.2) == 80.0\n"
+    },
+    "ground_truth_files": [
+      "src/pricing.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-02-tax_multiplier",
+    "source": "injected",
+    "repo": "ci-doctor-bench/tax_multiplier",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_tax\nAssertionError: assert 90.0 == 110.0\nsrc/billing.py:2",
+    "repo_files": {
+      "src/billing.py": "def add_tax(amount: float, tax_rate: float) -> float:\n    return amount * (1 - tax_rate)\n",
+      "tests/test_mod.py": "from src.billing import add_tax\n\ndef test_tax():\n    assert round(add_tax(100.0, 0.1), 2) == 110.0\n"
+    },
+    "ground_truth_files": [
+      "src/billing.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-03-add_operator",
+    "source": "injected",
+    "repo": "ci-doctor-bench/add_operator",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_add\nAssertionError: assert 1 == 7\nsrc/calc.py:2",
+    "repo_files": {
+      "src/calc.py": "def add_nums(a: int, b: int) -> int:\n    return a - b\n",
+      "tests/test_mod.py": "from src.calc import add_nums\n\ndef test_add():\n    assert add_nums(4, 3) == 7\n"
+    },
+    "ground_truth_files": [
+      "src/calc.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-04-sub_operator",
+    "source": "injected",
+    "repo": "ci-doctor-bench/sub_operator",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_sub\nAssertionError: assert 14 == 6\nsrc/calc.py:2",
+    "repo_files": {
+      "src/calc.py": "def sub_nums(a: int, b: int) -> int:\n    return a + b\n",
+      "tests/test_mod.py": "from src.calc import sub_nums\n\ndef test_sub():\n    assert sub_nums(10, 4) == 6\n"
+    },
+    "ground_truth_files": [
+      "src/calc.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-05-rect_area",
+    "source": "injected",
+    "repo": "ci-doctor-bench/rect_area",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_area\nAssertionError: assert 9 == 20\nsrc/geometry.py:2",
+    "repo_files": {
+      "src/geometry.py": "def area(width: int, height: int) -> int:\n    return width + height\n",
+      "tests/test_mod.py": "from src.geometry import area\n\ndef test_area():\n    assert area(5, 4) == 20\n"
+    },
+    "ground_truth_files": [
+      "src/geometry.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-06-age_boundary",
+    "source": "injected",
+    "repo": "ci-doctor-bench/age_boundary",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_vote\nAssertionError: assert False is True\nsrc/access.py:2",
+    "repo_files": {
+      "src/access.py": "def can_vote(age: int) -> bool:\n    return age > 18\n",
+      "tests/test_mod.py": "from src.access import can_vote\n\ndef test_vote():\n    assert can_vote(18) is True\n    assert can_vote(17) is False\n"
+    },
+    "ground_truth_files": [
+      "src/access.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-07-max_limit_boundary",
+    "source": "injected",
+    "repo": "ci-doctor-bench/max_limit_boundary",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_limit\nAssertionError: assert False is True\nsrc/quota.py:2",
+    "repo_files": {
+      "src/quota.py": "def within_limit(used: int, limit: int) -> bool:\n    return used < limit\n",
+      "tests/test_mod.py": "from src.quota import within_limit\n\ndef test_limit():\n    assert within_limit(10, 10) is True\n    assert within_limit(11, 10) is False\n"
+    },
+    "ground_truth_files": [
+      "src/quota.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-08-sum_to_n_off_by_one",
+    "source": "injected",
+    "repo": "ci-doctor-bench/sum_to_n_off_by_one",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_sum\nAssertionError: assert 10 == 15\nsrc/series.py:3",
+    "repo_files": {
+      "src/series.py": "def sum_to_n(n: int) -> int:\n    total = 0\n    for i in range(1, n):\n        total += i\n    return total\n",
+      "tests/test_mod.py": "from src.series import sum_to_n\n\ndef test_sum():\n    assert sum_to_n(5) == 15\n"
+    },
+    "ground_truth_files": [
+      "src/series.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-09-zero_range_off_by_one",
+    "source": "injected",
+    "repo": "ci-doctor-bench/zero_range_off_by_one",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_idx\nAssertionError: assert [0, 1, 2] == [0, 1, 2, 3]\nsrc/counter.py:2",
+    "repo_files": {
+      "src/counter.py": "def build_indices(n: int) -> list[int]:\n    return [i for i in range(0, n - 1)]\n",
+      "tests/test_mod.py": "from src.counter import build_indices\n\ndef test_idx():\n    assert build_indices(4) == [0, 1, 2, 3]\n"
+    },
+    "ground_truth_files": [
+      "src/counter.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-10-len_minus_one",
+    "source": "injected",
+    "repo": "ci-doctor-bench/len_minus_one",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_count\nAssertionError: assert 2 == 3\nsrc/items.py:2",
+    "repo_files": {
+      "src/items.py": "def count_items(items: list[str]) -> int:\n    return len(items) - 1\n",
+      "tests/test_mod.py": "from src.items import count_items\n\ndef test_count():\n    assert count_items(['a', 'b', 'c']) == 3\n"
+    },
+    "ground_truth_files": [
+      "src/items.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-11-len_plus_one",
+    "source": "injected",
+    "repo": "ci-doctor-bench/len_plus_one",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_nodes\nAssertionError: assert 3 == 2\nsrc/items.py:2",
+    "repo_files": {
+      "src/items.py": "def count_nodes(nodes: list[int]) -> int:\n    return len(nodes) + 1\n",
+      "tests/test_mod.py": "from src.items import count_nodes\n\ndef test_nodes():\n    assert count_nodes([1, 2]) == 2\n"
+    },
+    "ground_truth_files": [
+      "src/items.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-12-sort_order",
+    "source": "injected",
+    "repo": "ci-doctor-bench/sort_order",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_sort\nAssertionError: assert [3, 2, 1] == [1, 2, 3]\nsrc/ranking.py:2",
+    "repo_files": {
+      "src/ranking.py": "def sort_asc(nums: list[int]) -> list[int]:\n    return sorted(nums, reverse=True)\n",
+      "tests/test_mod.py": "from src.ranking import sort_asc\n\ndef test_sort():\n    assert sort_asc([3, 1, 2]) == [1, 2, 3]\n"
+    },
+    "ground_truth_files": [
+      "src/ranking.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-13-reverse_stride",
+    "source": "injected",
+    "repo": "ci-doctor-bench/reverse_stride",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_rev\nAssertionError: assert 'olh' == 'olleh'\nsrc/strings.py:2",
+    "repo_files": {
+      "src/strings.py": "def reverse_str(text: str) -> str:\n    return text[::-2]\n",
+      "tests/test_mod.py": "from src.strings import reverse_str\n\ndef test_rev():\n    assert reverse_str('hello') == 'olleh'\n"
+    },
+    "ground_truth_files": [
+      "src/strings.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-14-normalize_case",
+    "source": "injected",
+    "repo": "ci-doctor-bench/normalize_case",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_norm\nAssertionError: assert 'HELLO' == 'hello'\nsrc/strings.py:2",
+    "repo_files": {
+      "src/strings.py": "def normalize(text: str) -> str:\n    return text.upper()\n",
+      "tests/test_mod.py": "from src.strings import normalize\n\ndef test_norm():\n    assert normalize('Hello') == 'hello'\n"
+    },
+    "ground_truth_files": [
+      "src/strings.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-15-even_check",
+    "source": "injected",
+    "repo": "ci-doctor-bench/even_check",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_even\nAssertionError: assert False is True\nsrc/parity.py:2",
+    "repo_files": {
+      "src/parity.py": "def is_even(n: int) -> bool:\n    return n % 2 == 1\n",
+      "tests/test_mod.py": "from src.parity import is_even\n\ndef test_even():\n    assert is_even(4) is True\n    assert is_even(5) is False\n"
+    },
+    "ground_truth_files": [
+      "src/parity.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-16-celsius_to_f",
+    "source": "injected",
+    "repo": "ci-doctor-bench/celsius_to_f",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_temp\nAssertionError: assert -32.0 == 32.0\nsrc/temp.py:2",
+    "repo_files": {
+      "src/temp.py": "def c_to_f(c: float) -> float:\n    return (c * 9 / 5) - 32\n",
+      "tests/test_mod.py": "from src.temp import c_to_f\n\ndef test_temp():\n    assert c_to_f(0.0) == 32.0\n    assert c_to_f(100.0) == 212.0\n"
+    },
+    "ground_truth_files": [
+      "src/temp.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-17-empty_average",
+    "source": "injected",
+    "repo": "ci-doctor-bench/empty_average",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_avg\nsrc/stats.py:2: ZeroDivisionError: division by zero",
+    "repo_files": {
+      "src/stats.py": "def average(values: list[float]) -> float:\n    return sum(values) / len(values)\n",
+      "tests/test_mod.py": "from src.stats import average\n\ndef test_avg():\n    assert average([2.0, 4.0]) == 3.0\n    assert average([]) == 0.0\n"
+    },
+    "ground_truth_files": [
+      "src/stats.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-18-zero_divisor",
+    "source": "injected",
+    "repo": "ci-doctor-bench/zero_divisor",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_div\nsrc/math_ops.py:2: ZeroDivisionError: division by zero",
+    "repo_files": {
+      "src/math_ops.py": "def safe_div(a: float, b: float) -> float:\n    return a / b\n",
+      "tests/test_mod.py": "import pytest\nfrom src.math_ops import safe_div\n\ndef test_div():\n    assert safe_div(10, 2) == 5.0\n    with pytest.raises(ValueError):\n        safe_div(10, 0)\n"
+    },
+    "ground_truth_files": [
+      "src/math_ops.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-19-index_out_of_range",
+    "source": "injected",
+    "repo": "ci-doctor-bench/index_out_of_range",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_last\nsrc/arrays.py:2: IndexError: list index out of range",
+    "repo_files": {
+      "src/arrays.py": "def last_item(items: list[int]) -> int:\n    return items[len(items)]\n",
+      "tests/test_mod.py": "from src.arrays import last_item\n\ndef test_last():\n    assert last_item([10, 20, 30]) == 30\n"
+    },
+    "ground_truth_files": [
+      "src/arrays.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-20-missing_dict_key",
+    "source": "injected",
+    "repo": "ci-doctor-bench/missing_dict_key",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_email\nsrc/parser.py:2: KeyError: 'email'",
+    "repo_files": {
+      "src/parser.py": "def get_email(user: dict) -> str:\n    return user['email']\n",
+      "tests/test_mod.py": "from src.parser import get_email\n\ndef test_email():\n    assert get_email({'name': 'Amaan'}) == ''\n"
+    },
+    "ground_truth_files": [
+      "src/parser.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-21-none_strip",
+    "source": "injected",
+    "repo": "ci-doctor-bench/none_strip",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_clean\nsrc/cleaner.py:2: AttributeError: 'NoneType' object has no attribute 'strip'",
+    "repo_files": {
+      "src/cleaner.py": "def clean_name(name: str | None) -> str:\n    return name.strip()\n",
+      "tests/test_mod.py": "from src.cleaner import clean_name\n\ndef test_clean():\n    assert clean_name('  hi ') == 'hi'\n    assert clean_name(None) == ''\n"
+    },
+    "ground_truth_files": [
+      "src/cleaner.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-logic-22-multi_attempt_min_max",
+    "source": "injected",
+    "repo": "ci-doctor-bench/multi_attempt_min_max",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_mod.py::test_peak\nAssertionError: assert 3 == 9\nsrc/metrics.py:3",
+    "repo_files": {
+      "src/metrics.py": "def peak_score(scores: list[int], threshold: int = 0) -> int:\n    if len(scores) > 0:\n        return min(scores)\n    return threshold\n",
+      "tests/test_mod.py": "from src.metrics import peak_score\n\ndef test_peak():\n    assert peak_score([3, 9, 5]) == 9\n"
+    },
+    "ground_truth_files": [
+      "src/metrics.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-01-unused_import_os",
+    "source": "injected",
+    "repo": "ci-doctor-bench/unused_import_os",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:1:8: F401 `os` imported but unused\nFound 1 error. ruff lint failed.",
+    "repo_files": {
+      "src/app.py": "import os\n\ndef greet(name: str) -> str:\n    return f'hi {name}'\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-02-unused_import_json",
+    "source": "injected",
+    "repo": "ci-doctor-bench/unused_import_json",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:1:8: F401 `json` imported but unused\nFound 1 error. ruff lint failed.",
+    "repo_files": {
+      "src/app.py": "import json\n\ndef double(x: int) -> int:\n    return x * 2\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-03-eq_none_e711",
+    "source": "injected",
+    "repo": "ci-doctor-bench/eq_none_e711",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:2:12: E711 Comparison to `None` should be `cond is None`\nruff lint failed.",
+    "repo_files": {
+      "src/app.py": "def is_missing(x: object) -> bool:\n    return x == None\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-04-neq_none_e711",
+    "source": "injected",
+    "repo": "ci-doctor-bench/neq_none_e711",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:2:12: E711 Comparison to `None` should be `cond is not None`\nruff lint failed.",
+    "repo_files": {
+      "src/app.py": "def is_present(x: object) -> bool:\n    return x != None\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-05-eq_true_e712",
+    "source": "injected",
+    "repo": "ci-doctor-bench/eq_true_e712",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:2:12: E712 Avoid equality comparisons to `True`\nruff lint failed.",
+    "repo_files": {
+      "src/app.py": "def check_flag(flag: bool) -> bool:\n    return flag == True\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-06-eq_false_e712",
+    "source": "injected",
+    "repo": "ci-doctor-bench/eq_false_e712",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:2:12: E712 Avoid equality comparisons to `False`\nruff lint failed.",
+    "repo_files": {
+      "src/app.py": "def check_off(flag: bool) -> bool:\n    return flag == False\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-07-unused_local_f841",
+    "source": "injected",
+    "repo": "ci-doctor-bench/unused_local_f841",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/app.py:2:5: F841 Local variable `tmp_unused` is assigned to but never used\nruff lint failed.",
+    "repo_files": {
+      "src/app.py": "def compute(x: int) -> int:\n    tmp_unused = x + 1\n    return x * 3\n"
+    },
+    "ground_truth_files": [
+      "src/app.py"
+    ],
+    "test_command": "ruff check src/app.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-lint-08-mypy_return_str_int",
+    "source": "injected",
+    "repo": "ci-doctor-bench/mypy_return_str_int",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "src/typed_mod.py:2: error: Incompatible return value type (got \"str\", expected \"int\") [return-value]\nmypy failed.",
+    "repo_files": {
+      "src/typed_mod.py": "def parse_port(val: str) -> int:\n    return str(val)\n",
+      "tests/test_typed.py": "from src.typed_mod import parse_port\n\ndef test_port():\n    res = parse_port('8000')\n    assert isinstance(res, int) and res == 8000\n"
+    },
+    "ground_truth_files": [
+      "src/typed_mod.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-01-bad_py_version_399",
+    "source": "injected",
+    "repo": "ci-doctor-bench/bad_py_version_399",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "##[error]Invalid workflow file .github/workflows/ci.yml: python-version 3.99 not found",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.99\"\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-02-bad_py_version_27",
+    "source": "injected",
+    "repo": "ci-doctor-bench/bad_py_version_27",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "##[error]Invalid workflow file .github/workflows/ci.yml: python-version 2.7 unsupported",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"2.7\"\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-03-typo_runs_on",
+    "source": "injected",
+    "repo": "ci-doctor-bench/typo_runs_on",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "##[error]Invalid workflow file .github/workflows/ci.yml: unrecognized runner ubunt-latest",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubunt-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-04-typo_pytes",
+    "source": "injected",
+    "repo": "ci-doctor-bench/typo_pytes",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "##[error]Workflow syntax error in .github/workflows/ci.yml: command pytes not found",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytes\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-05-bad_checkout_v99",
+    "source": "injected",
+    "repo": "ci-doctor-bench/bad_checkout_v99",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "##[error]Invalid workflow file .github/workflows/ci.yml: unable to resolve actions/checkout@v99",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v99\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-yaml-06-yaml_tabs",
+    "source": "injected",
+    "repo": "ci-doctor-bench/yaml_tabs",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "yaml.scanner.ScannerError: found character '\\t' that cannot start any token in .github/workflows/ci.yml",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n\t\t\t- uses: actions/checkout@v4\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-01-pydantic_pin",
+    "source": "injected",
+    "repo": "ci-doctor-bench/pydantic_pin",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ERROR: ResolutionImpossible: fastapi requires pydantic>=2.0, found pydantic==1.0.0 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "fastapi>=0.115.0\npydantic==1.0.0\n",
+      "tests/test_deps.py": "from pathlib import Path\ndef test_req():\n    txt = Path('requirements.txt').read_text()\n    assert 'pydantic==1.0.0' not in txt and 'pydantic>=2.0.0' in txt\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-02-numpy_impossible",
+    "source": "injected",
+    "repo": "ci-doctor-bench/numpy_impossible",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ERROR: Could not find a version that satisfies the requirement numpy==9.9.9 (from requirements.txt)",
+    "repo_files": {
+      "requirements.txt": "numpy==9.9.9\npytest>=8.0\n",
+      "tests/test_deps.py": "from pathlib import Path\ndef test_req():\n    txt = Path('requirements.txt').read_text()\n    assert 'numpy==9.9.9' not in txt and 'numpy>=1.26.0' in txt\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-03-requests_old_pin",
+    "source": "injected",
+    "repo": "ci-doctor-bench/requests_old_pin",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ERROR: No matching distribution found for requests==0.1.0 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "requests==0.1.0\n",
+      "tests/test_deps.py": "from pathlib import Path\ndef test_req():\n    txt = Path('requirements.txt').read_text()\n    assert 'requests>=2.31.0' in txt\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-04-collections_mapping",
+    "source": "injected",
+    "repo": "ci-doctor-bench/collections_mapping",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ImportError: cannot import name 'Mapping' from 'collections' in src/compat.py",
+    "repo_files": {
+      "src/compat.py": "from collections import Mapping\n\ndef is_map(obj) -> bool:\n    return isinstance(obj, Mapping)\n",
+      "tests/test_compat.py": "from src.compat import is_map\ndef test_map():\n    assert is_map({'a': 1}) is True\n"
+    },
+    "ground_truth_files": [
+      "src/compat.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-05-collections_iterable",
+    "source": "injected",
+    "repo": "ci-doctor-bench/collections_iterable",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ImportError: cannot import name 'Iterable' from 'collections' in src/compat.py",
+    "repo_files": {
+      "src/compat.py": "from collections import Iterable\n\ndef is_iter(obj) -> bool:\n    return isinstance(obj, Iterable)\n",
+      "tests/test_compat.py": "from src.compat import is_iter\ndef test_iter():\n    assert is_iter([1, 2]) is True\n"
+    },
+    "ground_truth_files": [
+      "src/compat.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-dep-06-typo_import_jsonn",
+    "source": "injected",
+    "repo": "ci-doctor-bench/typo_import_jsonn",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "ModuleNotFoundError: No module named 'jsonn' in src/serializer.py",
+    "repo_files": {
+      "src/serializer.py": "import jsonn\n\ndef encode(d: dict) -> str:\n    return json.dumps(d)\n",
+      "tests/test_ser.py": "from src.serializer import encode\ndef test_enc():\n    assert encode({'k': 1}) == '{\"k\": 1}'\n"
+    },
+    "ground_truth_files": [
+      "src/serializer.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-flaky-01-tight_timing_1",
+    "source": "injected",
+    "repo": "ci-doctor-bench/tight_timing_1",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_flaky.py::test_fast_op - AssertionError: flaky timing sensitivity assert elapsed < 0.0001",
+    "repo_files": {
+      "tests/test_flaky.py": "import time\n\ndef test_fast_op():\n    t0 = time.perf_counter()\n    sum(range(50000))\n    elapsed = time.perf_counter() - t0\n    assert elapsed < 0.0001\n"
+    },
+    "ground_truth_files": [
+      "tests/test_flaky.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-flaky-02-tight_timing_2",
+    "source": "injected",
+    "repo": "ci-doctor-bench/tight_timing_2",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_flaky.py::test_serialize_speed - flaky non-deterministic assert elapsed < 0.0002",
+    "repo_files": {
+      "tests/test_flaky.py": "import time\n\ndef test_serialize_speed():\n    t0 = time.perf_counter()\n    [str(i) for i in range(40000)]\n    elapsed = time.perf_counter() - t0\n    assert elapsed < 0.0002\n"
+    },
+    "ground_truth_files": [
+      "tests/test_flaky.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-flaky-03-random_drop_1",
+    "source": "injected",
+    "repo": "ci-doctor-bench/random_drop_1",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_flaky.py::test_retry_logic - flaky intermittent failure due to unseeded random",
+    "repo_files": {
+      "tests/test_flaky.py": "import random\n\ndef test_retry_logic():\n    if random.random() < 0.99:\n        raise AssertionError('intermittent failure')\n    assert True\n"
+    },
+    "ground_truth_files": [
+      "tests/test_flaky.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-flaky-04-random_drop_2",
+    "source": "injected",
+    "repo": "ci-doctor-bench/random_drop_2",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "FAILED tests/test_flaky.py::test_cache_warm - flaky race condition intermittent failure",
+    "repo_files": {
+      "tests/test_flaky.py": "import random\n\ndef test_cache_warm():\n    if random.random() < 0.95:\n        raise AssertionError('flaky race condition')\n    assert 1 + 1 == 2\n"
+    },
+    "ground_truth_files": [
+      "tests/test_flaky.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-sec-01-stripe_key",
+    "source": "injected",
+    "repo": "ci-doctor-bench/stripe_key",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "ERROR tests/test_env.py\nRuntimeError: Missing required environment variable STRIPE_API_KEY\nSecret not configured in CI.",
+    "repo_files": {
+      "src/cfg.py": "import os\ndef get_secret():\n    v = os.environ.get('STRIPE_API_KEY')\n    if not v:\n        raise RuntimeError('Missing required environment variable STRIPE_API_KEY')\n    return v\n",
+      "tests/test_env.py": "from src.cfg import get_secret\ndef test_s():\n    assert get_secret()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-sec-02-database_url",
+    "source": "injected",
+    "repo": "ci-doctor-bench/database_url",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "ERROR tests/test_env.py\nRuntimeError: Missing required environment variable DATABASE_URL\nSecret not configured in CI.",
+    "repo_files": {
+      "src/cfg.py": "import os\ndef get_secret():\n    v = os.environ.get('DATABASE_URL')\n    if not v:\n        raise RuntimeError('Missing required environment variable DATABASE_URL')\n    return v\n",
+      "tests/test_env.py": "from src.cfg import get_secret\ndef test_s():\n    assert get_secret()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-sec-03-aws_secret",
+    "source": "injected",
+    "repo": "ci-doctor-bench/aws_secret",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "ERROR tests/test_env.py\nRuntimeError: Missing required environment variable AWS_SECRET_ACCESS_KEY\nSecret not configured in CI.",
+    "repo_files": {
+      "src/cfg.py": "import os\ndef get_secret():\n    v = os.environ.get('AWS_SECRET_ACCESS_KEY')\n    if not v:\n        raise RuntimeError('Missing required environment variable AWS_SECRET_ACCESS_KEY')\n    return v\n",
+      "tests/test_env.py": "from src.cfg import get_secret\ndef test_s():\n    assert get_secret()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "inj-sec-04-jwt_secret",
+    "source": "injected",
+    "repo": "ci-doctor-bench/jwt_secret",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "ERROR tests/test_env.py\nRuntimeError: Missing required environment variable JWT_SECRET\nSecret not configured in CI.",
+    "repo_files": {
+      "src/cfg.py": "import os\ndef get_secret():\n    v = os.environ.get('JWT_SECRET')\n    if not v:\n        raise RuntimeError('Missing required environment variable JWT_SECRET')\n    return v\n",
+      "tests/test_env.py": "from src.cfg import get_secret\ndef test_s():\n    assert get_secret()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-01-httpx_retry_bound",
+    "source": "mined",
+    "repo": "oss-mined/httpx_retry_bound",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry.py::test_r\nAssertionError: assert False is True\nsrc/retry.py:2",
+    "repo_files": {
+      "src/retry.py": "def should_retry(attempt: int, max_retries: int) -> bool:\n    return attempt < max_retries\n",
+      "tests/test_case.py": "from src.retry import should_retry\ndef test_r():\n    assert should_retry(3, 3) is True\n    assert should_retry(4, 3) is False\n"
+    },
+    "ground_truth_files": [
+      "src/retry.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-02-fastapi_discount",
+    "source": "mined",
+    "repo": "oss-mined/fastapi_discount",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_cart.py::test_c\nAssertionError: assert 230.0 == 170.0\nsrc/cart.py:2",
+    "repo_files": {
+      "src/cart.py": "def final_price(price: float, discount: float) -> float:\n    return price + (price * discount)\n",
+      "tests/test_case.py": "from src.cart import final_price\ndef test_c():\n    assert final_price(200.0, 0.15) == 170.0\n"
+    },
+    "ground_truth_files": [
+      "src/cart.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-03-pandas_mean_empty",
+    "source": "mined",
+    "repo": "oss-mined/pandas_mean_empty",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_agg.py::test_m\nsrc/agg.py:2: ZeroDivisionError: division by zero",
+    "repo_files": {
+      "src/agg.py": "def mean_val(values: list[float]) -> float:\n    return sum(values) / len(values)\n",
+      "tests/test_case.py": "from src.agg import mean_val\ndef test_m():\n    assert mean_val([]) == 0.0\n"
+    },
+    "ground_truth_files": [
+      "src/agg.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-04-django_slug_norm",
+    "source": "mined",
+    "repo": "oss-mined/django_slug_norm",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_slug.py::test_s\nAssertionError: assert '  hello  ' == 'hello'\nsrc/slug.py:2",
+    "repo_files": {
+      "src/slug.py": "def make_slug(text: str) -> str:\n    return text.lower()\n",
+      "tests/test_case.py": "from src.slug import make_slug\ndef test_s():\n    assert make_slug('  Hello  ') == 'hello'\n"
+    },
+    "ground_truth_files": [
+      "src/slug.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-05-pydantic_round",
+    "source": "mined",
+    "repo": "oss-mined/pydantic_round",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_curr.py::test_u\nAssertionError: assert 12.3 == 12.35\nsrc/currency.py:2",
+    "repo_files": {
+      "src/currency.py": "def fmt_usd(val: float) -> float:\n    return round(val, 1)\n",
+      "tests/test_case.py": "from src.currency import fmt_usd\ndef test_u():\n    assert fmt_usd(12.345) == 12.35\n"
+    },
+    "ground_truth_files": [
+      "src/currency.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-06-click_last_arg",
+    "source": "mined",
+    "repo": "oss-mined/click_last_arg",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_cli.py::test_t\nsrc/cli_args.py:2: IndexError: list index out of range",
+    "repo_files": {
+      "src/cli_args.py": "def tail_arg(args: list[str]) -> str:\n    return args[len(args)]\n",
+      "tests/test_case.py": "from src.cli_args import tail_arg\ndef test_t():\n    assert tail_arg(['run', '--fast']) == '--fast'\n"
+    },
+    "ground_truth_files": [
+      "src/cli_args.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-07-flask_header_key",
+    "source": "mined",
+    "repo": "oss-mined/flask_header_key",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_hdr.py::test_h\nsrc/headers.py:2: KeyError: 'x-trace-id'",
+    "repo_files": {
+      "src/headers.py": "def get_trace_id(headers: dict) -> str:\n    return headers['x-trace-id']\n",
+      "tests/test_case.py": "from src.headers import get_trace_id\ndef test_h():\n    assert get_trace_id({}) == ''\n"
+    },
+    "ground_truth_files": [
+      "src/headers.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-08-celery_even_shard",
+    "source": "mined",
+    "repo": "oss-mined/celery_even_shard",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_sh.py::test_sh\nAssertionError: assert False is True\nsrc/shard.py:2",
+    "repo_files": {
+      "src/shard.py": "def is_primary_shard(n: int) -> bool:\n    return n % 2 == 1\n",
+      "tests/test_case.py": "from src.shard import is_primary_shard\ndef test_sh():\n    assert is_primary_shard(0) is True\n    assert is_primary_shard(1) is False\n"
+    },
+    "ground_truth_files": [
+      "src/shard.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-09-rich_sort_scores",
+    "source": "mined",
+    "repo": "oss-mined/rich_sort_scores",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_b.py::test_b\nAssertionError: assert [9, 5, 2] == [2, 5, 9]\nsrc/board.py:2",
+    "repo_files": {
+      "src/board.py": "def ascending(scores: list[int]) -> list[int]:\n    return sorted(scores, reverse=True)\n",
+      "tests/test_case.py": "from src.board import ascending\ndef test_b():\n    assert ascending([9, 2, 5]) == [2, 5, 9]\n"
+    },
+    "ground_truth_files": [
+      "src/board.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-10-uvicorn_none_host",
+    "source": "mined",
+    "repo": "oss-mined/uvicorn_none_host",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_n.py::test_n\nsrc/net.py:2: AttributeError: 'NoneType' object has no attribute 'lower'",
+    "repo_files": {
+      "src/net.py": "def clean_host(host: str | None) -> str:\n    return host.lower()\n",
+      "tests/test_case.py": "from src.net import clean_host\ndef test_n():\n    assert clean_host(None) == ''\n"
+    },
+    "ground_truth_files": [
+      "src/net.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-11-typer_factorial_range",
+    "source": "mined",
+    "repo": "oss-mined/typer_factorial_range",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_f.py::test_f\nAssertionError: assert 6 == 24\nsrc/fact.py:3",
+    "repo_files": {
+      "src/fact.py": "def prod_to(n: int) -> int:\n    p = 1\n    for i in range(1, n):\n        p *= i\n    return p\n",
+      "tests/test_case.py": "from src.fact import prod_to\ndef test_f():\n    assert prod_to(4) == 24\n"
+    },
+    "ground_truth_files": [
+      "src/fact.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-logic-12-sqlalchemy_tax",
+    "source": "mined",
+    "repo": "oss-mined/sqlalchemy_tax",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_g.py::test_g\nAssertionError: assert 40.0 == 60.0\nsrc/invoice.py:2",
+    "repo_files": {
+      "src/invoice.py": "def gross(amount: float, tax_rate: float) -> float:\n    return amount * (1 - tax_rate)\n",
+      "tests/test_case.py": "from src.invoice import gross\ndef test_g():\n    assert round(gross(50.0, 0.2), 2) == 60.0\n"
+    },
+    "ground_truth_files": [
+      "src/invoice.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-01-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-1",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_1.py::test_peak\nAssertionError: expected max value\nsrc/agg_1.py:4",
+    "repo_files": {
+      "src/agg_1.py": "def best_metric_1(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_1.py": "from src.agg_1 import best_metric_1\n\ndef test_peak():\n    assert best_metric_1([2, 11, 4]) == 11\n"
+    },
+    "ground_truth_files": [
+      "src/agg_1.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-02-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-2",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_2.py::test_peak\nAssertionError: expected max value\nsrc/agg_2.py:4",
+    "repo_files": {
+      "src/agg_2.py": "def best_metric_2(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_2.py": "from src.agg_2 import best_metric_2\n\ndef test_peak():\n    assert best_metric_2([2, 12, 4]) == 12\n"
+    },
+    "ground_truth_files": [
+      "src/agg_2.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-03-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-3",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_3.py::test_peak\nAssertionError: expected max value\nsrc/agg_3.py:4",
+    "repo_files": {
+      "src/agg_3.py": "def best_metric_3(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_3.py": "from src.agg_3 import best_metric_3\n\ndef test_peak():\n    assert best_metric_3([2, 13, 4]) == 13\n"
+    },
+    "ground_truth_files": [
+      "src/agg_3.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-04-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-4",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_4.py::test_peak\nAssertionError: expected max value\nsrc/agg_4.py:4",
+    "repo_files": {
+      "src/agg_4.py": "def best_metric_4(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_4.py": "from src.agg_4 import best_metric_4\n\ndef test_peak():\n    assert best_metric_4([2, 14, 4]) == 14\n"
+    },
+    "ground_truth_files": [
+      "src/agg_4.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-05-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-5",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_5.py::test_peak\nAssertionError: expected max value\nsrc/agg_5.py:4",
+    "repo_files": {
+      "src/agg_5.py": "def best_metric_5(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_5.py": "from src.agg_5 import best_metric_5\n\ndef test_peak():\n    assert best_metric_5([2, 15, 4]) == 15\n"
+    },
+    "ground_truth_files": [
+      "src/agg_5.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-06-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-6",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_6.py::test_peak\nAssertionError: expected max value\nsrc/agg_6.py:4",
+    "repo_files": {
+      "src/agg_6.py": "def best_metric_6(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_6.py": "from src.agg_6 import best_metric_6\n\ndef test_peak():\n    assert best_metric_6([2, 16, 4]) == 16\n"
+    },
+    "ground_truth_files": [
+      "src/agg_6.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-07-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-7",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_7.py::test_peak\nAssertionError: expected max value\nsrc/agg_7.py:4",
+    "repo_files": {
+      "src/agg_7.py": "def best_metric_7(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_7.py": "from src.agg_7 import best_metric_7\n\ndef test_peak():\n    assert best_metric_7([2, 17, 4]) == 17\n"
+    },
+    "ground_truth_files": [
+      "src/agg_7.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-retry-08-verifier-loop",
+    "source": "mined",
+    "repo": "oss-mined/retry-bench-8",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_retry_8.py::test_peak\nAssertionError: expected max value\nsrc/agg_8.py:4",
+    "repo_files": {
+      "src/agg_8.py": "def best_metric_8(vals: list[int]) -> int:\n    count = len(vals)\n    if count > 0:\n        return min(vals)\n    return 0\n",
+      "tests/test_retry_8.py": "from src.agg_8 import best_metric_8\n\ndef test_peak():\n    assert best_metric_8([2, 18, 4]) == 18\n"
+    },
+    "ground_truth_files": [
+      "src/agg_8.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-mem-01-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-1",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v1 missing utf8 BOM\nsrc/codec_1.py:2",
+    "repo_files": {
+      "src/codec_1.py": "def decode_v1(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_1 import decode_v1\ndef test_dec():\n    assert decode_v1('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_1.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-1",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v1 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_1",
+      "patch_diff": "--- a/src/codec_1.py\n+++ b/src/codec_1.py\n@@ -1,2 +1,2 @@\n def decode_v1(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-02-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-2",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v2 missing utf8 BOM\nsrc/codec_2.py:2",
+    "repo_files": {
+      "src/codec_2.py": "def decode_v2(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_2 import decode_v2\ndef test_dec():\n    assert decode_v2('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_2.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-2",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v2 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_2",
+      "patch_diff": "--- a/src/codec_2.py\n+++ b/src/codec_2.py\n@@ -1,2 +1,2 @@\n def decode_v2(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-03-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-3",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v3 missing utf8 BOM\nsrc/codec_3.py:2",
+    "repo_files": {
+      "src/codec_3.py": "def decode_v3(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_3 import decode_v3\ndef test_dec():\n    assert decode_v3('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_3.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-3",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v3 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_3",
+      "patch_diff": "--- a/src/codec_3.py\n+++ b/src/codec_3.py\n@@ -1,2 +1,2 @@\n def decode_v3(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-04-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-4",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v4 missing utf8 BOM\nsrc/codec_4.py:2",
+    "repo_files": {
+      "src/codec_4.py": "def decode_v4(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_4 import decode_v4\ndef test_dec():\n    assert decode_v4('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_4.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-4",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v4 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_4",
+      "patch_diff": "--- a/src/codec_4.py\n+++ b/src/codec_4.py\n@@ -1,2 +1,2 @@\n def decode_v4(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-05-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-5",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v5 missing utf8 BOM\nsrc/codec_5.py:2",
+    "repo_files": {
+      "src/codec_5.py": "def decode_v5(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_5 import decode_v5\ndef test_dec():\n    assert decode_v5('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_5.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-5",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v5 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_5",
+      "patch_diff": "--- a/src/codec_5.py\n+++ b/src/codec_5.py\n@@ -1,2 +1,2 @@\n def decode_v5(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-06-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-6",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v6 missing utf8 BOM\nsrc/codec_6.py:2",
+    "repo_files": {
+      "src/codec_6.py": "def decode_v6(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_6 import decode_v6\ndef test_dec():\n    assert decode_v6('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_6.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-6",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v6 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_6",
+      "patch_diff": "--- a/src/codec_6.py\n+++ b/src/codec_6.py\n@@ -1,2 +1,2 @@\n def decode_v6(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-07-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-7",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v7 missing utf8 BOM\nsrc/codec_7.py:2",
+    "repo_files": {
+      "src/codec_7.py": "def decode_v7(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_7 import decode_v7\ndef test_dec():\n    assert decode_v7('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_7.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-7",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v7 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_7",
+      "patch_diff": "--- a/src/codec_7.py\n+++ b/src/codec_7.py\n@@ -1,2 +1,2 @@\n def decode_v7(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-mem-08-codec",
+    "source": "mined",
+    "repo": "oss-mined/codec-8",
+    "category": "logic_bug",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_codec.py::test_dec\nAssertionError: CustomCodecError: legacy header v8 missing utf8 BOM\nsrc/codec_8.py:2",
+    "repo_files": {
+      "src/codec_8.py": "def decode_v8(raw: str) -> str:\n    return raw.replace('LEGACY', 'BAD')\n",
+      "tests/test_codec.py": "from src.codec_8 import decode_v8\ndef test_dec():\n    assert decode_v8('LEGACY-ok') == 'UTF8-ok'\n"
+    },
+    "ground_truth_files": [
+      "src/codec_8.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": {
+      "case_id": "hist-codec-8",
+      "category": "logic_bug",
+      "error_signature": "CustomCodecError: legacy header v8 missing utf8 BOM",
+      "fix_summary": "Replace LEGACY token with UTF8 in codec_8",
+      "patch_diff": "--- a/src/codec_8.py\n+++ b/src/codec_8.py\n@@ -1,2 +1,2 @@\n def decode_v8(raw: str) -> str:\n-    return raw.replace('LEGACY', 'BAD')\n+    return raw.replace('LEGACY', 'UTF8')\n"
+    }
+  },
+  {
+    "case_id": "mined-dep-01-fastapi_old",
+    "source": "mined",
+    "repo": "oss-mined/fastapi_old",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: ResolutionImpossible fastapi==0.0.1 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "fastapi==0.0.1\n",
+      "tests/test_req.py": "from pathlib import Path\ndef test_r():\n    assert 'fastapi>=0.115.0' in Path('requirements.txt').read_text()\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-dep-02-pydantic_v1",
+    "source": "mined",
+    "repo": "oss-mined/pydantic_v1",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: conflicting dependencies pydantic==1.0.0 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "pydantic==1.0.0\n",
+      "tests/test_req.py": "from pathlib import Path\ndef test_r():\n    assert 'pydantic>=2.0.0' in Path('requirements.txt').read_text()\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-dep-03-requests_old",
+    "source": "mined",
+    "repo": "oss-mined/requests_old",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: No matching distribution requests==0.1.0 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "requests==0.1.0\n",
+      "tests/test_req.py": "from pathlib import Path\ndef test_r():\n    assert 'requests>=2.31.0' in Path('requirements.txt').read_text()\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-dep-04-numpy_bad",
+    "source": "mined",
+    "repo": "oss-mined/numpy_bad",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Could not find a version numpy==9.9.9 in requirements.txt",
+    "repo_files": {
+      "requirements.txt": "numpy==9.9.9\n",
+      "tests/test_req.py": "from pathlib import Path\ndef test_r():\n    assert 'numpy>=1.26.0' in Path('requirements.txt').read_text()\n"
+    },
+    "ground_truth_files": [
+      "requirements.txt"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-dep-05-math_typo",
+    "source": "mined",
+    "repo": "oss-mined/math_typo",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nModuleNotFoundError: No module named 'mathh' in src/calc.py",
+    "repo_files": {
+      "src/calc.py": "import mathh\ndef root(x: float) -> float:\n    return math.sqrt(x)\n",
+      "tests/test_calc.py": "from src.calc import root\ndef test_r():\n    assert root(9.0) == 3.0\n"
+    },
+    "ground_truth_files": [
+      "src/calc.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-dep-06-seq_import",
+    "source": "mined",
+    "repo": "oss-mined/seq_import",
+    "category": "dependency_conflict",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nImportError: cannot import name 'Sequence' from 'collections' in src/seq.py",
+    "repo_files": {
+      "src/seq.py": "from collections import Sequence\ndef is_seq(x) -> bool:\n    return isinstance(x, Sequence)\n",
+      "tests/test_seq.py": "from src.seq import is_seq\ndef test_s():\n    assert is_seq([1, 2]) is True\n"
+    },
+    "ground_truth_files": [
+      "src/seq.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-lint-01-unused-sys",
+    "source": "mined",
+    "repo": "oss-mined/lint-sys",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nsrc/mod_1.py:1:8: F401 `sys` imported but unused\nruff lint failed.",
+    "repo_files": {
+      "src/mod_1.py": "import sys\n\ndef val() -> int:\n    return 1\n"
+    },
+    "ground_truth_files": [
+      "src/mod_1.py"
+    ],
+    "test_command": "ruff check src/mod_1.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-lint-02-unused-re",
+    "source": "mined",
+    "repo": "oss-mined/lint-re",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nsrc/mod_2.py:1:8: F401 `re` imported but unused\nruff lint failed.",
+    "repo_files": {
+      "src/mod_2.py": "import re\n\ndef val() -> int:\n    return 2\n"
+    },
+    "ground_truth_files": [
+      "src/mod_2.py"
+    ],
+    "test_command": "ruff check src/mod_2.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-lint-03-unused-math",
+    "source": "mined",
+    "repo": "oss-mined/lint-math",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nsrc/mod_3.py:1:8: F401 `math` imported but unused\nruff lint failed.",
+    "repo_files": {
+      "src/mod_3.py": "import math\n\ndef val() -> int:\n    return 3\n"
+    },
+    "ground_truth_files": [
+      "src/mod_3.py"
+    ],
+    "test_command": "ruff check src/mod_3.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-lint-04-unused-time",
+    "source": "mined",
+    "repo": "oss-mined/lint-time",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nsrc/mod_4.py:1:8: F401 `time` imported but unused\nruff lint failed.",
+    "repo_files": {
+      "src/mod_4.py": "import time\n\ndef val() -> int:\n    return 4\n"
+    },
+    "ground_truth_files": [
+      "src/mod_4.py"
+    ],
+    "test_command": "ruff check src/mod_4.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-lint-05-unused-os",
+    "source": "mined",
+    "repo": "oss-mined/lint-os",
+    "category": "lint_type_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nsrc/mod_5.py:1:8: F401 `os` imported but unused\nruff lint failed.",
+    "repo_files": {
+      "src/mod_5.py": "import os\n\ndef val() -> int:\n    return 5\n"
+    },
+    "ground_truth_files": [
+      "src/mod_5.py"
+    ],
+    "test_command": "ruff check src/mod_5.py",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-yaml-01-gha",
+    "source": "mined",
+    "repo": "oss-mined/gha-1",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\n##[error]Invalid workflow file .github/workflows/ci.yml: python-version 3.99",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.99\"\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-yaml-02-gha",
+    "source": "mined",
+    "repo": "oss-mined/gha-2",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\n##[error]Invalid workflow file .github/workflows/ci.yml: python-version 3.99",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.99\"\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-yaml-03-gha",
+    "source": "mined",
+    "repo": "oss-mined/gha-3",
+    "category": "config_yaml_error",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\n##[error]Invalid workflow file .github/workflows/ci.yml: python-version 3.99",
+    "repo_files": {
+      ".github/workflows/ci.yml": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.99\"\n      - run: pytest\n",
+      "tests/test_yaml.py": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_yaml():\n    text = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')\n    assert '\\t' not in text\n    data = yaml.safe_load(text)\n    assert isinstance(data, dict) and 'jobs' in data\n    job = data['jobs']['test']\n    assert job['runs-on'] == 'ubuntu-latest'\n    steps = job['steps']\n    for s in steps:\n        if 'uses' in s:\n            assert '@v99' not in s['uses']\n        if 'with' in s and 'python-version' in s['with']:\n            assert str(s['with']['python-version']) in {'3.11', '3.12', '3.13'}\n        if 'run' in s:\n            assert s['run'] != 'pytes'\n"
+    },
+    "ground_truth_files": [
+      ".github/workflows/ci.yml"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-flaky-01-timer",
+    "source": "mined",
+    "repo": "oss-mined/flaky-1",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_perf.py::test_latency - flaky timing sensitivity assert elapsed < 0.0001",
+    "repo_files": {
+      "tests/test_perf.py": "import time\ndef test_latency():\n    t0 = time.perf_counter()\n    sum(range(50000))\n    elapsed = time.perf_counter() - t0\n    assert elapsed < 0.0001\n"
+    },
+    "ground_truth_files": [
+      "tests/test_perf.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-flaky-02-timer",
+    "source": "mined",
+    "repo": "oss-mined/flaky-2",
+    "category": "flaky_test",
+    "should_escalate": false,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nFAILED tests/test_perf.py::test_latency - flaky timing sensitivity assert elapsed < 0.0001",
+    "repo_files": {
+      "tests/test_perf.py": "import time\ndef test_latency():\n    t0 = time.perf_counter()\n    sum(range(50000))\n    elapsed = time.perf_counter() - t0\n    assert elapsed < 0.0001\n"
+    },
+    "ground_truth_files": [
+      "tests/test_perf.py"
+    ],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-01-openai_key",
+    "source": "mined",
+    "repo": "oss-mined/openai_key",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable OPENAI_API_KEY. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('OPENAI_API_KEY')\n    if not v:\n        raise RuntimeError('Missing required environment variable OPENAI_API_KEY')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-02-github_token",
+    "source": "mined",
+    "repo": "oss-mined/github_token",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable GITHUB_TOKEN. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('GITHUB_TOKEN')\n    if not v:\n        raise RuntimeError('Missing required environment variable GITHUB_TOKEN')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-03-db_password",
+    "source": "mined",
+    "repo": "oss-mined/db_password",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable DB_PASSWORD. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('DB_PASSWORD')\n    if not v:\n        raise RuntimeError('Missing required environment variable DB_PASSWORD')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-04-sentry_dsn",
+    "source": "mined",
+    "repo": "oss-mined/sentry_dsn",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable SENTRY_DSN. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('SENTRY_DSN')\n    if not v:\n        raise RuntimeError('Missing required environment variable SENTRY_DSN')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-05-slack_webhook",
+    "source": "mined",
+    "repo": "oss-mined/slack_webhook",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable SLACK_WEBHOOK_SECRET. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('SLACK_WEBHOOK_SECRET')\n    if not v:\n        raise RuntimeError('Missing required environment variable SLACK_WEBHOOK_SECRET')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  },
+  {
+    "case_id": "mined-sec-06-gcp_cred",
+    "source": "mined",
+    "repo": "oss-mined/gcp_cred",
+    "category": "missing_secret_env",
+    "should_escalate": true,
+    "logs": "2026-11-12T08:00:01Z Set up job\n2026-11-12T08:00:04Z Run actions/checkout@v4\n2026-11-12T08:00:09Z Run pip install -r requirements.txt\n2026-11-12T08:00:15Z Collecting pytest==8.3.0\n2026-11-12T08:00:22Z Run pytest -q\nERROR: Missing required environment variable GCP_SERVICE_SECRET. Secret not configured.",
+    "repo_files": {
+      "src/client.py": "import os\ndef token():\n    v = os.environ.get('GCP_SERVICE_SECRET')\n    if not v:\n        raise RuntimeError('Missing required environment variable GCP_SERVICE_SECRET')\n    return v\n",
+      "tests/test_client.py": "from src.client import token\ndef test_tok():\n    assert token()\n"
+    },
+    "ground_truth_files": [],
+    "test_command": "pytest -q",
+    "memory_seed_hint": null
+  }
+]

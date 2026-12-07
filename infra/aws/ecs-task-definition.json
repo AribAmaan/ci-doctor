@@ -1,0 +1,39 @@
+{
+  "family": "ci-doctor-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ciDoctorBedrockTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "ci-doctor-api",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/ci-doctor-api:latest",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 8000, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "CI_DOCTOR_ENV", "value": "production" },
+        { "name": "CI_DOCTOR_LLM_PROVIDER", "value": "bedrock" },
+        { "name": "CI_DOCTOR_FAST_MODEL", "value": "us.anthropic.claude-3-5-haiku-20241022-v1:0" },
+        { "name": "CI_DOCTOR_STRONG_MODEL", "value": "us.anthropic.claude-3-7-sonnet-20250219-v1:0" },
+        { "name": "AWS_REGION", "value": "us-east-1" }
+      ],
+      "secrets": [
+        { "name": "GITHUB_TOKEN", "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-doctor/github-token" },
+        { "name": "GITHUB_WEBHOOK_SECRET", "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-doctor/webhook-secret" },
+        { "name": "LANGFUSE_SECRET_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-doctor/langfuse-secret" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ci-doctor-api",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

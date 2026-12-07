@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Dashboard
+apps/dashboard/node_modules/
+apps/dashboard/dist/
+
+# Local runtime state & secrets
+.env
+data/
+*.db
+*.sqlite3
+evals/runs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

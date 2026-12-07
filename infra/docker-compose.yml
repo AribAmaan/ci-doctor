@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: cidoctor
+      POSTGRES_PASSWORD: cidoctor_dev_password
+      POSTGRES_DB: cidoctor
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cidoctor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    env_file:
+      - ../.env.example
+    environment:
+      DATABASE_URL: postgresql://cidoctor:cidoctor_dev_password@postgres:5432/cidoctor
+      # DEV ONLY: subprocess sandbox runs repo tests inside this container. For anything exposed,
+      # use CI_DOCTOR_SANDBOX_MODE=docker with a dedicated sandbox host/runner.
+      CI_DOCTOR_SANDBOX_MODE: subprocess
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

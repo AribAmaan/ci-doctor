@@ -1,0 +1,4 @@
+# Minimal verification image used by the Docker sandbox (runs with --network=none, read-only rootfs).
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pytest ruff pyyaml
+WORKDIR /workspace
